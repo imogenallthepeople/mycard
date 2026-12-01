@@ -7,7 +7,7 @@ Running notes for the project. The full spec lives in [list-generator-plan.md](l
 
 ## Decisions made
 - **2026-12-01:** Name for now: **my.card**.
-- **2026-12-01:** Receipt font: **JetBrains Mono** (self-hosted in `public/fonts`). Library card: **Courier Prime** (OFL) + **Special Elite** (Apache 2.0). Terminal: JetBrains Mono. Ticket stub: **Abril Fatface** + **Oswald**. Licences are next to the font files.
+- **2026-12-01:** Receipt font: **JetBrains Mono** (self-hosted in `public/fonts`). Library card: **Courier Prime** (OFL) + **Special Elite** (Apache 2.0). Terminal: JetBrains Mono. Ticket stub: **Abril Fatface** + **Oswald**. Mixtape: **Permanent Marker** + **Caveat**. Licences are next to the font files.
 - **2026-12-01:** Editor must stay compact. People list a lot (books, movies, websites, games, music…), so the item-entry UI shouldn't turn into a long scroll.
 
 - **2026-12-01:** Editor uses **tabs**: one category on screen at a time, slim item rows, and one "add item" box (Enter adds; pasting several lines adds each line).
@@ -40,6 +40,7 @@ Running notes for the project. The full spec lives in [list-generator-plan.md](l
   - **Share image** (Web Share API with the PNG): shown only where the browser can share files. The image is prepared in the background 1.5 s after the last change, so a tap opens the share sheet immediately (Safari refuses if the tap was too long ago); if it still refuses, it says "tap Share again". Download and Share now reuse the same rendered image.
   - Code: `src/link.js` (encode/decode), `src/export.js` (share helpers), `src/main.js` (buttons, opening links).
   - Also fixed: preview height now allows for the page header (Download/Share/Copy link were below the fold on a laptop screen); phone layout no longer overflows sideways; a stray "false" after the "Saved as a .txt file" message.
+- [x] **Mixtape** template (2026-12-02, `src/templates/mixtape/`): coloured cassette drawn in SVG with a hand-lettered label (title = subtitle, "a mix by <name>", side A, tape length C46/C60/C90/C120 from the number of items), reels showing how much has played (from the seed), slightly tilted. Below it a tracklist insert held on with masking tape: spine line (title · name · date), each list a side (A–F) on coloured ruled lines, each handwritten line slightly crooked (from the seed). Landscape puts the cassette on the left. Fonts: Permanent Marker (Apache 2.0) + Caveat (OFL). Inspired by a user-supplied photo of someone else's mixtape; the design is our own. Fits all sizes with realistic and worst-case lists. Template picker now fits any number of templates in one row.
 - [ ] **iPhone Safari test still to do.** Share and clipboard only work on https pages, so this needs either a deployed copy (hosting decision) or https on the dev server (`@vitejs/plugin-basic-ssl`, a new dev dependency: ask first). Over plain http on the local network the app works but the Share button is hidden.
 - [ ] M7: polish, mobile, accessibility, README.
 - Not done yet (on purpose): the "generated title" (e.g. "The Melancholic Cinephile"). It's only used by the tarot/trading-card templates in the backlog, so it'll be built with those.
@@ -58,6 +59,13 @@ Running notes for the project. The full spec lives in [list-generator-plan.md](l
 
 - [ ] Terminal with a full 6 × 10 list on Story picks 1 column at 15px (2 panes would cut off lots of items). Same trade-off as the receipt's scoring; tune via `SMALL_TEXT_PENALTY` if it reads too small.
 - [ ] Template thumbnails use a fixed sample list (not the user's), so they don't re-render on every keystroke.
+
+## Hosting / going public (noted 2026-12-02)
+- Code is on GitHub as a **private** repo: `imogenallthepeople/mycard`. Commits use GitHub's no-reply address (set for this project only, in `.git/config`).
+- Not decided yet: GitHub Pages needs a **public** repo (free plan); Netlify / Vercel / Cloudflare Pages work with a private one.
+- If it goes public, the user may want to share it widely (Twitter, Facebook…), so they're considering a **separate GitHub account for public repos**, with no real name and a throwaway email.
+  - Reminder when that happens: existing commits are authored with the current account name and its no-reply email. To publish without that link, start the public repo with fresh history (or rewrite the author), and set the new account's name/email in git first.
+  - Also check the notes/plan files for anything personal before making anything public.
 
 ## Open questions (from the plan, still to decide)
 - Preset category chips ("Albums", "Movies", "Books", "Games", "Places")?

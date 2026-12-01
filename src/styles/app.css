@@ -319,7 +319,8 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 #style-panel { display: flex; flex-direction: column; gap: 8px; }
 
 /* Template picker: live mini renders of each template. */
-.tpl-picker { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+/* One row, however many templates there are. */
+.tpl-picker { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 6px; }
 .tpl-option {
   font: inherit;
   display: flex;
