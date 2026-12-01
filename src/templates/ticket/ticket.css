@@ -1,0 +1,196 @@
+.tpl-ticket {
+  --fs: 30px;
+  --notch: calc(var(--fs) * 1.1); /* radius of the cut-outs */
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  font-family: 'Oswald', 'Arial Narrow', sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji';
+}
+
+/* The ticket fills the canvas (flex-grow) but can't shrink below its content,
+   so too much content shows up as card overflow for the fit check.
+   overflow:hidden clips the corner and notch circles into cut-outs. */
+.tpl-ticket .tk-ticket {
+  flex: 1 0 auto;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 4px;
+  color: var(--ink);
+  font-size: var(--fs);
+  line-height: 1.35;
+  background:
+    radial-gradient(60% 40% at 18% 12%, rgba(255, 255, 255, 0.28), transparent 70%),
+    radial-gradient(120% 90% at 100% 100%, rgba(90, 50, 20, 0.2), transparent 60%),
+    repeating-linear-gradient(45deg, rgba(0, 0, 0, 0.025) 0 2px, transparent 2px 7px),
+    var(--paper);
+}
+.tpl-ticket.tk-side .tk-ticket { flex-direction: row; }
+
+/* Cut-out corners: circles of the background colour, clipped by the ticket. */
+.tpl-ticket .tk-corner {
+  position: absolute;
+  z-index: 2;
+  width: calc(var(--fs) * 1.6);
+  height: calc(var(--fs) * 1.6);
+  border-radius: 50%;
+  background: var(--canvas);
+}
+.tpl-ticket .tk-tl { top: calc(var(--fs) * -0.8); left: calc(var(--fs) * -0.8); }
+.tpl-ticket .tk-tr { top: calc(var(--fs) * -0.8); right: calc(var(--fs) * -0.8); }
+.tpl-ticket .tk-bl { bottom: calc(var(--fs) * -0.8); left: calc(var(--fs) * -0.8); }
+.tpl-ticket .tk-br { bottom: calc(var(--fs) * -0.8); right: calc(var(--fs) * -0.8); }
+
+/* ---------- Main part ---------- */
+.tpl-ticket .tk-main {
+  flex: 1 0 auto;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: calc(26px + var(--fs) * 1.3) calc(26px + var(--fs) * 1.4) calc(22px + var(--fs) * 1.1);
+}
+.tpl-ticket.tk-side .tk-main { flex: 1 1 0; min-width: 0; }
+
+/* Printed double frame. */
+.tpl-ticket .tk-frame {
+  position: absolute;
+  inset: calc(10px + var(--fs) * 0.5);
+  border: 2px solid var(--ink);
+  border-radius: calc(var(--fs) * 0.5);
+  box-shadow: inset 0 0 0 4px var(--paper), inset 0 0 0 5px var(--ink);
+  pointer-events: none;
+}
+
+.tpl-ticket .tk-head { text-align: center; }
+.tpl-ticket .tk-admit { font-size: 0.68em; font-weight: 600; letter-spacing: 0.45em; color: var(--red); }
+.tpl-ticket .tk-brand { font-family: 'Abril Fatface', Georgia, serif; font-size: calc(var(--fs) * 2.6); line-height: 1.05; margin: 0.08em 0 0.12em; }
+.tpl-ticket .tk-sub {
+  font-size: 0.72em;
+  font-weight: 600;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tpl-ticket .tk-head-wide { display: flex; align-items: center; gap: 1.5em; text-align: left; }
+.tpl-ticket .tk-titles { flex: 1 1 0; min-width: 0; }
+.tpl-ticket .tk-head-wide .tk-info { flex: 0 1 58%; margin-top: 0; }
+
+/* Guest / date / row / seat boxes. */
+.tpl-ticket .tk-info { display: flex; margin-top: 0.8em; border-top: 2px solid var(--ink); border-bottom: 2px solid var(--ink); }
+.tpl-ticket .tk-cell { display: flex; flex-direction: column; min-width: 0; padding: 0.25em 0.6em 0.2em; }
+.tpl-ticket .tk-cell + .tk-cell { border-left: 1.5px solid var(--ink); }
+.tpl-ticket .tk-guest { flex: 1 1 0; }
+.tpl-ticket .tk-label { font-size: 0.52em; font-weight: 600; letter-spacing: 0.22em; color: var(--red); }
+.tpl-ticket .tk-value { font-size: 1.05em; font-weight: 600; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* Rule with a diamond in the middle. */
+.tpl-ticket .tk-orn { display: flex; align-items: center; gap: 0.6em; margin: 0.7em 0 0.5em; }
+.tpl-ticket .tk-orn span { flex: 1; border-top: 1.5px solid var(--ink); }
+.tpl-ticket .tk-orn i { width: 0.42em; height: 0.42em; background: var(--red); transform: rotate(45deg); }
+
+/* ---------- Programme (the lists) ---------- */
+.tpl-ticket .tk-lists { display: flex; gap: 1.4em; }
+.tpl-ticket .tk-col { flex: 1 1 0; min-width: 0; }
+.tpl-ticket .tk-col + .tk-col { border-left: 2px dotted var(--ink); padding-left: 1.4em; }
+.tpl-ticket .tk-act + .tk-act { margin-top: 0.7em; }
+.tpl-ticket .tk-act-head {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5em;
+  margin-bottom: 0.15em;
+  padding-bottom: 0.1em;
+  border-bottom: 1.5px solid var(--ink);
+  white-space: nowrap;
+}
+.tpl-ticket .tk-act-no { font-family: 'Abril Fatface', Georgia, serif; color: var(--red); flex-shrink: 0; }
+.tpl-ticket .tk-act-title { flex: 1; min-width: 0; display: flex; align-items: center; gap: 0.35em; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; }
+.tpl-ticket .tk-act-title > span { overflow: hidden; text-overflow: ellipsis; }
+.tpl-ticket .tk-icon { width: 0.95em; height: 0.95em; flex-shrink: 0; align-self: center; }
+.tpl-ticket .tk-act-count { flex-shrink: 0; font-size: 0.75em; opacity: 0.75; }
+.tpl-ticket .tk-item { display: flex; gap: 0.5em; white-space: nowrap; }
+.tpl-ticket .tk-num { width: 1.5em; flex-shrink: 0; text-align: right; color: var(--red); font-weight: 600; }
+.tpl-ticket .tk-text { overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.tpl-ticket .tk-empty { text-align: center; padding: 1em 0; opacity: 0.6; text-transform: uppercase; letter-spacing: 0.2em; }
+
+.tpl-ticket .tk-foot { margin-top: auto; padding-top: 0.9em; text-align: center; font-size: 0.68em; font-weight: 600; letter-spacing: 0.3em; text-transform: uppercase; }
+
+/* ---------- Perforation ---------- */
+.tpl-ticket .tk-perf { position: relative; flex: none; height: 0; }
+.tpl-ticket .tk-notch {
+  position: absolute;
+  z-index: 2;
+  top: calc(var(--notch) * -1);
+  width: calc(var(--notch) * 2);
+  height: calc(var(--notch) * 2);
+  border-radius: 50%;
+  background: var(--canvas);
+}
+.tpl-ticket .tk-notch:first-child { left: calc(var(--notch) * -1); }
+.tpl-ticket .tk-notch:last-child { right: calc(var(--notch) * -1); }
+.tpl-ticket .tk-dots {
+  position: absolute;
+  left: calc(var(--notch) * 1.5);
+  right: calc(var(--notch) * 1.5);
+  top: calc(var(--fs) * -0.1);
+  border-top: calc(var(--fs) * 0.2) dotted var(--ink);
+  opacity: 0.55;
+}
+.tpl-ticket.tk-side .tk-perf { width: 0; height: auto; }
+.tpl-ticket.tk-side .tk-notch { left: calc(var(--notch) * -1); right: auto; }
+.tpl-ticket.tk-side .tk-notch:first-child { top: calc(var(--notch) * -1); }
+.tpl-ticket.tk-side .tk-notch:last-child { top: auto; bottom: calc(var(--notch) * -1); }
+.tpl-ticket.tk-side .tk-dots {
+  left: calc(var(--fs) * -0.1);
+  right: auto;
+  top: calc(var(--notch) * 1.5);
+  bottom: calc(var(--notch) * 1.5);
+  border-top: 0;
+  border-left: calc(var(--fs) * 0.2) dotted var(--ink);
+}
+
+/* ---------- Stub ---------- */
+.tpl-ticket .tk-stub {
+  flex: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.6em 1.5em;
+  padding: calc(18px + var(--fs) * 0.8) calc(26px + var(--fs) * 1.4);
+}
+.tpl-ticket .tk-stub-a { min-width: 0; }
+.tpl-ticket .tk-stub-b { min-width: 0; text-align: right; font-weight: 600; letter-spacing: 0.12em; }
+.tpl-ticket .tk-stub-admit { font-family: 'Abril Fatface', Georgia, serif; font-size: 1.7em; line-height: 1; }
+.tpl-ticket .tk-serial {
+  margin-top: 0.25em;
+  font-family: 'Courier Prime', 'Courier New', monospace;
+  font-weight: 700;
+  font-size: 0.95em;
+  letter-spacing: 0.12em;
+  white-space: nowrap;
+  color: var(--red);
+}
+.tpl-ticket .tk-stub-stats { font-size: 0.8em; opacity: 0.85; }
+.tpl-ticket .tk-small { font-size: 0.6em; letter-spacing: 0.2em; margin-top: 0.3em; text-transform: uppercase; opacity: 0.8; }
+
+/* Stub on the right (landscape): stacked and centred. */
+.tpl-ticket.tk-side .tk-stub {
+  width: calc(var(--fs) * 10);
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+  padding: calc(26px + var(--fs) * 1.3) calc(var(--fs) * 1.2);
+}
+.tpl-ticket.tk-side .tk-stub-b { text-align: center; }
+.tpl-ticket.tk-side .tk-stub-admit span { display: block; }
+.tpl-ticket.tk-side .tk-stub-admit { font-size: 2em; }
+.tpl-ticket.tk-side .tk-stub-seat span, .tpl-ticket.tk-side .tk-stub-stats span { display: block; }
+.tpl-ticket.tk-side .tk-dot { display: none !important; }
+.tpl-ticket.tk-side .tk-stub-seat { margin-top: 0.6em; font-size: 1.1em; }
+.tpl-ticket.tk-side .tk-stub-stats { margin-top: 0.5em; }
+.tpl-ticket.tk-side .tk-small { margin-top: 1.2em; }
+/* Side-by-side header: the subtitle may wrap rather than be cut off. */
+.tpl-ticket .tk-head-wide .tk-sub { white-space: normal; letter-spacing: 0.25em; line-height: 1.3; }

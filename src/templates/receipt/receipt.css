@@ -1,0 +1,125 @@
+.tpl-receipt {
+  --fs: 30px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  font-family: 'JetBrains Mono', ui-monospace, Menlo, Consolas, 'Noto Sans Mono', monospace,
+    'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji';
+  color: #141414;
+}
+
+/* margin:auto centres the receipt, and collapses to 0 when content overflows,
+   so card.scrollHeight reliably reports overflow for the fit check. */
+.tpl-receipt .rc-shadow {
+  margin: auto;
+  filter: drop-shadow(0 10px 24px rgba(80, 30, 50, 0.1));
+}
+
+.tpl-receipt .rc-paper {
+  background: #fff;
+  padding: calc(56px + var(--fs) * 0.4) 56px calc(64px + var(--fs) * 0.4);
+  font-size: var(--fs);
+  line-height: 1.42;
+  text-transform: uppercase;
+}
+
+.tpl-receipt .rc-brand {
+  text-align: center;
+  text-transform: none;
+  font-weight: 700;
+  font-size: calc(var(--fs) * 1.6);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+.tpl-receipt .rc-sub {
+  text-align: center;
+  font-size: calc(var(--fs) * 0.72);
+  letter-spacing: 0.35em;
+  margin: 0.3em 0 0.9em;
+}
+
+.tpl-receipt .rc-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 1ch;
+  white-space: nowrap;
+}
+.tpl-receipt .rc-row > span:first-child { overflow: hidden; text-overflow: ellipsis; }
+.tpl-receipt .rc-cat { font-weight: 700; margin-top: 0.15em; }
+.tpl-receipt .rc-total { font-weight: 700; }
+
+.tpl-receipt .rc-sep {
+  white-space: nowrap;
+  overflow: hidden;
+  text-align: center;
+  margin: 0.25em 0;
+  line-height: 1;
+}
+
+.tpl-receipt .rc-item {
+  display: flex;
+  gap: 1.2ch;
+  white-space: nowrap;
+}
+.tpl-receipt .rc-num { flex-shrink: 0; }
+.tpl-receipt .rc-text { overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+
+.tpl-receipt .rc-empty { text-align: center; padding: 1em 0; opacity: 0.5; }
+
+.tpl-receipt .rc-center { text-align: center; margin-top: 0.4em; }
+.tpl-receipt .rc-small { font-size: calc(var(--fs) * 0.75); margin-top: 0.6em; letter-spacing: 0.08em; }
+
+.tpl-receipt .rc-cat-title { display: flex; align-items: center; gap: 0.45em; min-width: 0; }
+.tpl-receipt .rc-cat-title > span { overflow: hidden; text-overflow: ellipsis; }
+.tpl-receipt .rc-icon { width: 1.05em; height: 1.05em; flex-shrink: 0; }
+/* Without a subtitle, keep the gap between the name and the first row. */
+.tpl-receipt .rc-brand:not(:has(+ .rc-sub)) { margin-bottom: 0.6em; }
+
+/* Lists are split into explicit columns (see splitColumns in receipt.js) rather
+   than CSS multi-column, so nothing can spill into a hidden extra column.
+   Columns are divided by a dashed rule. */
+.tpl-receipt .rc-lists { display: flex; gap: 1.2em; }
+.tpl-receipt .rc-col { flex: 1 1 0; min-width: 0; }
+.tpl-receipt .rc-col + .rc-col { border-left: 2px dashed #141414; padding-left: 1.2em; }
+
+/* Compact header/footer for wide cards: side by side instead of stacked. */
+.tpl-receipt .rc-head-wide {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 2em;
+  margin-bottom: 0.2em;
+}
+.tpl-receipt .rc-head-left { min-width: 0; }
+.tpl-receipt .rc-head-left .rc-brand { text-align: left; margin-bottom: 0; }
+.tpl-receipt .rc-head-left .rc-sub {
+  text-align: left;
+  margin: 0.25em 0 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.tpl-receipt .rc-head-right { width: min(20em, 45%); flex-shrink: 0; }
+
+/* Compact footer: stats | barcode | footer + small print. The footer text gets
+   the room it needs; the barcode sits centred in what's left, and only very
+   long footer text wraps (it never runs into the barcode). */
+.tpl-receipt .rc-foot-wide {
+  display: grid;
+  grid-template-columns: auto minmax(max-content, 1fr) minmax(0, max-content);
+  align-items: center;
+  gap: 2em;
+}
+.tpl-receipt .rc-foot-stats { min-width: 0; }
+.tpl-receipt .rc-foot-stats b { display: block; }
+.tpl-receipt .rc-foot-end { min-width: 0; text-align: right; overflow-wrap: anywhere; }
+.tpl-receipt .rc-foot-end .rc-small { margin-top: 0.3em; }
+
+/* Decorative barcode (bars + digits come from the list's seed). */
+.tpl-receipt .rc-barcode { text-align: center; }
+.tpl-receipt .rc-bars { display: block; width: 100%; height: calc(var(--fs) * 2.4); }
+.tpl-receipt .rc-digits { font-size: calc(var(--fs) * 0.7); letter-spacing: 0.25em; margin-top: 0.25em; line-height: 1.2; }
+.tpl-receipt .rc-barcode-stacked { width: min(62%, calc(var(--fs) * 14)); margin: 0.7em auto 0; }
+.tpl-receipt .rc-barcode-wide { width: calc(var(--fs) * 9); justify-self: center; }
+.tpl-receipt .rc-barcode-wide .rc-bars { height: calc(var(--fs) * 1.45); }
+.tpl-receipt .rc-barcode-wide .rc-digits { margin-top: 0.15em; }

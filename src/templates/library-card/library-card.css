@@ -1,0 +1,142 @@
+.tpl-library {
+  --fs: 30px;
+  --lh: calc(var(--fs) * 1.6); /* one ruled line */
+  --margin: #c9473c; /* red printed rules */
+  --faded: #8a7560;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  font-family: 'Courier Prime', 'Courier New', Courier, monospace, 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji';
+  color: #2a2520;
+}
+
+/* The card fills the canvas (flex-grow) but can't shrink below its content, so
+   too much content shows up as card overflow for the fit check. */
+.tpl-library .lb-card {
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
+  padding: calc(28px + var(--fs) * 0.9) calc(24px + var(--fs) * 1.1) calc(24px + var(--fs) * 0.8);
+  border-radius: 14px;
+  background:
+    radial-gradient(120% 70% at 100% 0%, rgba(176, 128, 60, 0.16), transparent 55%),
+    radial-gradient(90% 60% at 0% 100%, rgba(150, 110, 50, 0.14), transparent 60%),
+    #f4e7c4;
+  box-shadow: 0 2px 0 rgba(120, 90, 40, 0.12), 0 14px 30px rgba(40, 30, 10, 0.16);
+  font-size: var(--fs);
+  line-height: 1.3;
+}
+
+/* ---------- Head ---------- */
+.tpl-library .lb-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 1.5em; }
+.tpl-library .lb-titles { min-width: 0; }
+.tpl-library .lb-brand { font-family: 'Special Elite', 'Courier Prime', monospace; font-size: calc(var(--fs) * 1.9); line-height: 1.05; }
+.tpl-library .lb-sub {
+  margin-top: 0.35em;
+  font-size: 0.72em;
+  font-weight: 700;
+  letter-spacing: 0.3em;
+  color: var(--margin);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.tpl-library .lb-no { display: flex; flex-direction: column; align-items: flex-end; flex-shrink: 0; }
+.tpl-library .lb-id { font-family: 'Special Elite', 'Courier Prime', monospace; font-size: 1.05em; }
+.tpl-library .lb-label { font-size: 0.62em; font-weight: 700; letter-spacing: 0.15em; color: var(--faded); white-space: nowrap; }
+
+.tpl-library .lb-fields { display: flex; flex-wrap: wrap; gap: 0.3em 1.5em; margin-top: 0.9em; }
+.tpl-library .lb-field { display: flex; align-items: baseline; gap: 0.6em; min-width: 0; }
+.tpl-library .lb-grow { flex: 1 1 10em; }
+.tpl-library .lb-value {
+  flex: 1;
+  min-width: 5.5em;
+  padding: 0 0.3em;
+  border-bottom: 1.5px solid #6b5a48;
+  font-family: 'Special Elite', 'Courier Prime', monospace;
+  white-space: nowrap;
+}
+
+/* ---------- Ruled area ----------
+   Every row is exactly one --lh tall (items up to two), so text lands on the
+   printed rules, which are a repeating background that runs to the footer. */
+.tpl-library .lb-lists {
+  --numw: calc(var(--fs) * 2.1); /* px, so smaller header text keeps the same columns */
+  --duew: calc(var(--fs) * 5.3);
+  flex: 1 0 auto;
+  display: flex;
+  margin-top: 0.8em;
+  border-top: 5px double var(--margin);
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent calc(var(--lh) - 1.5px),
+    var(--rule) calc(var(--lh) - 1.5px),
+    var(--rule) var(--lh)
+  );
+}
+.tpl-library .lb-col {
+  flex: 1 1 0;
+  min-width: 0;
+  /* Vertical rules after the number column and before the date column. */
+  background-image:
+    linear-gradient(to right, transparent calc(var(--numw) - 1.5px), var(--margin) calc(var(--numw) - 1.5px), var(--margin) var(--numw), transparent var(--numw)),
+    linear-gradient(to left, transparent calc(var(--duew) - 1.5px), var(--rule) calc(var(--duew) - 1.5px), var(--rule) var(--duew), transparent var(--duew));
+}
+.tpl-library .lb-col + .lb-col { border-left: 5px double var(--margin); }
+
+.tpl-library .lb-row { display: flex; line-height: var(--lh); min-height: var(--lh); }
+.tpl-library .lb-num { width: var(--numw); flex-shrink: 0; text-align: center; color: var(--faded); }
+.tpl-library .lb-due { width: var(--duew); flex-shrink: 0; text-align: center; white-space: nowrap; }
+.tpl-library .lb-text {
+  flex: 1;
+  min-width: 0;
+  padding: 0 0.5em;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+/* Fallback for very full cards: one line per item. */
+.tpl-library .lb-one-line .lb-text { -webkit-line-clamp: 1; }
+
+.tpl-library .lb-colhead { font-size: 0.6em; font-weight: 700; letter-spacing: 0.15em; color: var(--margin); }
+.tpl-library .lb-colhead > span:nth-child(2) { flex: 1; padding: 0 calc(var(--fs) * 0.5); }
+
+.tpl-library .lb-section { font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; }
+.tpl-library .lb-section:not(.lb-first) { margin-top: var(--lh); }
+.tpl-library .lb-section-title { flex: 1; min-width: 0; display: flex; align-items: center; gap: 0.4em; padding: 0 0.5em; white-space: nowrap; }
+.tpl-library .lb-section-title > span { overflow: hidden; text-overflow: ellipsis; }
+.tpl-library .lb-icon { width: 1em; height: 1em; flex-shrink: 0; }
+.tpl-library .lb-mark { font-size: 0.75em; font-weight: 400; letter-spacing: 0.05em; color: var(--faded); }
+
+/* Rubber-stamped due date: red ink, a little crooked (angle set per item). */
+.tpl-library .lb-stamp {
+  display: inline-block;
+  font-size: 0.8em;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  line-height: 1;
+  color: #c8322b;
+  text-shadow: 0 0 1px rgba(200, 50, 43, 0.6);
+}
+
+.tpl-library .lb-empty { justify-content: center; flex: 1; color: var(--faded); }
+
+/* ---------- Foot ---------- */
+.tpl-library .lb-foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.2em 1.5em;
+  padding-top: 0.6em;
+  border-top: 5px double var(--margin);
+  font-size: 0.8em;
+  line-height: 1.4;
+}
+.tpl-library .lb-stats { font-weight: 700; }
+.tpl-library .lb-footer { margin-left: auto; text-align: right; }
+.tpl-library .lb-small { width: 100%; text-align: right; font-size: 0.85em; letter-spacing: 0.08em; color: var(--faded); }

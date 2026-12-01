@@ -1,0 +1,84 @@
+.tpl-terminal {
+  --fs: 30px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  font-family: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace, 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji';
+}
+
+/* The window fills the canvas (flex-grow) but can't shrink below its content,
+   so too much content shows up as card overflow for the fit check. */
+.tpl-terminal .tm-window {
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
+  border-radius: 18px;
+  background: var(--bg);
+  color: var(--fg);
+  box-shadow: 0 0 0 1.5px rgba(0, 0, 0, 0.18), 0 18px 40px rgba(20, 10, 30, 0.28);
+  font-size: var(--fs);
+  line-height: 1.4;
+}
+
+.tpl-terminal .tm-titlebar {
+  display: flex;
+  align-items: center;
+  gap: 1em;
+  padding: calc(10px + var(--fs) * 0.45) calc(16px + var(--fs) * 0.6);
+  border-radius: 18px 18px 0 0;
+  background: var(--chrome);
+  font-size: 0.75em;
+  color: var(--dim);
+}
+.tpl-terminal .tm-dots { display: flex; gap: 0.55em; flex-shrink: 0; width: 4.4em; }
+.tpl-terminal .tm-dots i { width: 1em; height: 1em; border-radius: 50%; }
+.tpl-terminal .tm-dots i:nth-child(1) { background: #ff5f57; }
+.tpl-terminal .tm-dots i:nth-child(2) { background: #febc2e; }
+.tpl-terminal .tm-dots i:nth-child(3) { background: #28c840; }
+.tpl-terminal .tm-title { flex: 1; min-width: 0; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.tpl-terminal .tm-body {
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
+  padding: calc(14px + var(--fs) * 0.6) calc(20px + var(--fs) * 0.8);
+}
+
+.tpl-terminal .tm-line { display: flex; gap: 1ch; white-space: nowrap; min-width: 0; }
+.tpl-terminal .tm-dim { color: var(--dim); }
+.tpl-terminal .tm-bright { color: var(--bright); }
+.tpl-terminal .tm-dim, .tpl-terminal .tm-bright { overflow: hidden; text-overflow: ellipsis; display: block; }
+
+.tpl-terminal .tm-cmdline { font-weight: 700; }
+.tpl-terminal .tm-prompt { color: var(--prompt); flex-shrink: 0; }
+.tpl-terminal .tm-cmd { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.tpl-terminal .tm-rprompt { display: flex; align-items: center; gap: 0.5ch; flex-shrink: 0; color: var(--dim); font-weight: 400; }
+.tpl-terminal .tm-icon { width: 0.95em; height: 0.95em; }
+
+.tpl-terminal .tm-num { color: var(--dim); flex-shrink: 0; padding-left: 2ch; }
+.tpl-terminal .tm-text { overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+
+/* Panes side by side, like a split terminal. */
+.tpl-terminal .tm-panes { display: flex; margin-top: 1em; }
+.tpl-terminal .tm-pane { flex: 1 1 0; min-width: 0; }
+.tpl-terminal .tm-pane + .tm-pane { margin-left: 1.2em; padding-left: 1.2em; border-left: 2px solid color-mix(in srgb, var(--dim) 55%, transparent); }
+.tpl-terminal .tm-list + .tm-list { margin-top: 0.7em; }
+
+.tpl-terminal .tm-tail { margin-top: 1em; }
+.tpl-terminal .tm-tail b { color: var(--bright); }
+.tpl-terminal .tm-cursor { display: inline-block; width: 0.62em; height: 1.15em; align-self: center; background: var(--fg); }
+
+/* Status bar along the bottom of the window. */
+.tpl-terminal .tm-status {
+  display: flex;
+  justify-content: space-between;
+  gap: 2em;
+  padding: 0.35em calc(20px + var(--fs) * 0.8);
+  border-radius: 0 0 18px 18px;
+  background: var(--prompt);
+  color: var(--bg);
+  font-size: 0.72em;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.tpl-terminal .tm-status > span { overflow: hidden; text-overflow: ellipsis; }
