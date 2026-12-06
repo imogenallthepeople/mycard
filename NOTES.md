@@ -61,13 +61,16 @@ Running notes for the project. The full spec lives in [list-generator-plan.md](l
 - [ ] Template thumbnails use a fixed sample list (not the user's), so they don't re-render on every keystroke.
 
 ## Hosting / going public (noted 2026-12-02)
-- Code is on GitHub as a **private** repo: `imogenallthepeople/mycard`. Commits use GitHub's no-reply address (set for this project only, in `.git/config`).
+- Code is on GitHub at `imogenallthepeople/mycard` (public, for Pages). The account was renamed on 2026-12-07 to keep the real name off it; same account and repo. Commits use GitHub's no-reply address `214010441+imogenallthepeople@users.noreply.github.com` (set for this project only, in `.git/config`).
 - Not decided yet: GitHub Pages needs a **public** repo (free plan); Netlify / Vercel / Cloudflare Pages work with a private one.
-- If it goes public, the user may want to share it widely (Twitter, Facebook…), so they're considering a **separate GitHub account for public repos**, with no real name and a throwaway email.
-  - Reminder when that happens: existing commits are authored with the current account name and its no-reply email. To publish without that link, start the public repo with fresh history (or rewrite the author), and set the new account's name/email in git first.
+- 2026-12-07: the user published a public copy on GitHub Pages at `imogenallthepeople.github.io/mycard/`. At first it showed a blank app: Pages was serving the *source* `index.html` (which loads `/src/main.js`, only valid under the Vite dev server), and root-absolute paths miss the `/mycard/` folder. Fixes:
+  - `vite.config.js` sets `base: './'`, so built paths are relative and work from any folder.
+  - `.github/workflows/deploy.yml` builds with `npm run build` and publishes `dist/` on every push to `main`. Needs Settings → Pages → Source: **GitHub Actions** (once, per repo).
+- The user shares it widely (Twitter, Facebook…), so the account has no real name and no personal email. Instead of a separate account, they renamed the existing one.
+  - 2026-12-07: history rewritten (force push) so every commit, and every version of this file, uses the new name only.
   - Also check the notes/plan files for anything personal before making anything public.
 
 ## Open questions (from the plan, still to decide)
 - Preset category chips ("Albums", "Movies", "Books", "Games", "Places")?
 - "Randomise template" button?
-- Hosting: Netlify, Vercel or GitHub Pages?
+- Hosting: GitHub Pages for now (see above).
